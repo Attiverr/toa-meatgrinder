@@ -1,0 +1,28 @@
+{
+  "id": "toa-meatgrinder",
+  "title": "ToA: Мясорубка",
+  "description": "Домашние правила кампании «Гробница Аннигиляции»: спасброски от смерти Сл 15, проклятье смерти (ежедневный дрейн максимума хитов), таблица увечий «Цена крови», шок организма при массивном уроне.",
+  "version": "0.2.0",
+  "compatibility": {
+    "minimum": "12",
+    "verified": "13"
+  },
+  "relationships": {
+    "systems": [
+      {
+        "id": "dnd5e",
+        "type": "system",
+        "compatibility": {
+          "minimum": "4.0.0"
+        }
+      }
+    ]
+  },
+  "esmodules": ["scripts/meatgrinder.js", "scripts/quench-tests.js"],
+  "authors": [{ "name": "Mikita + Claude" }],
+  "url": "https://github.com/Attiverr/toa-meatgrinder",
+  "manifest": "https://github.com/Attiverr/toa-meatgrinder/releases/latest/download/module.json",
+  "download": "https://github.com/Attiverr/toa-meatgrinder/releases/download/v0.2.0/module.zip",
+  "license": "MIT",
+  "readme": "https://github.com/Attiverr/toa-meatgrinder#readme"
+}
