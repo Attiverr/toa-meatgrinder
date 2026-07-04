@@ -1,0 +1,35 @@
+name: Release
+
+# Tag-driven releases: `git tag v0.3.0 && git push --tags` builds module.zip,
+# patches version/download in module.json and publishes a GitHub release.
+# Foundry installs/updates via .../releases/latest/download/module.json.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Sync manifest version with tag
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          jq --arg v "$VERSION" \
+             --arg dl "https://github.com/${GITHUB_REPOSITORY}/releases/download/${GITHUB_REF_NAME}/module.zip" \
+             '.version = $v | .download = $dl' module.json > module.json.tmp
+          mv module.json.tmp module.json
+
+      - name: Build module.zip
+        run: zip -r module.zip module.json scripts -x "*.DS_Store"
+
+      - name: Publish release
+        uses: ncipollo/release-action@v1
+        with:
+          artifacts: "module.zip,module.json"
+          makeLatest: true
+          generateReleaseNotes: true
